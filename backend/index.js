@@ -32,7 +32,8 @@ const io = new Server(server, {
   cors: {
     origin: [
       "http://localhost:3000",
-      "https://e-commerce-admin-panel-eight-sigma.vercel.app"
+      "https://e-commerce-admin-panel-eight-sigma.vercel.app",
+      "https://e-commerce-admin-panel-2.vercel.app"
     ],
     methods: ["GET", "POST"],
     credentials: true
@@ -52,7 +53,8 @@ app.use(cors({
   origin: [
     "http://localhost:3000",
     "http://localhost:3001",
-    "https://e-commerce-admin-panel-eight-sigma.vercel.app"
+    "https://e-commerce-admin-panel-eight-sigma.vercel.app",
+    "https://e-commerce-admin-panel-2.vercel.app"
   ],
   credentials: true
 }));
@@ -74,7 +76,7 @@ io.on('connection', (socket) => {
     socket.join('printers');
     console.log('🖨️ Printer registered:', socket.id, printerInfo);
     socket.printerInfo = printerInfo;
-    
+
     // Notify about successful registration
     socket.emit('registration-confirmed', {
       success: true,
@@ -131,10 +133,10 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/delivery-status', deliveryStatusRoutes);
 
 // Print routes
-app.post('/api/print/send-to-print',verifyToken, async (req, res) => {
+app.post('/api/print/send-to-print', verifyToken, async (req, res) => {
   try {
     const requestData = req.body;
-   
+
     // Extract data from the place order response structure
     const order = requestData.order;
     const salesAgentName = requestData.salesAgentName;
